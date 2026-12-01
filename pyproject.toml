@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ontario-grid-insights"
+version = "0.1.0"
+description = "Ontario electricity data pipeline, quality checks, forecasting and dashboard built on IESO public reports."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas>=2.2,<3",
+    "SQLAlchemy>=2.0,<3",
+    "psycopg[binary]>=3.2,<4",
+    "requests>=2.32,<3",
+    "defusedxml>=0.7,<1",
+    "python-dotenv>=1.0,<2",
+    "truststore>=0.10,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9",
+    "responses>=0.25,<1",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+include = ["pipeline*"]
+exclude = ["*.tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["pipeline/tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N", "RUF"]

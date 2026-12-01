@@ -1,0 +1,40 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Node
+node_modules/
+frontend/dist/
+coverage/
+
+# Dagster
+.dagster_home/
+dagster_home/storage/
+dagster_home/logs/
+dagster_home/history/
+dagster_home/schedules/
+
+# Local data / models
+*.db
+*.sqlite
+data/raw/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

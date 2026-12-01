@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-grid}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-grid}
+      POSTGRES_DB: ${POSTGRES_DB:-grid}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # One-shot job: create tables, ingest the latest IESO reports, run quality checks.
+  pipeline:
+    build:
+      context: .
+      dockerfile: pipeline/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-grid}:${POSTGRES_PASSWORD:-grid}@db:5432/${POSTGRES_DB:-grid}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "-m", "pipeline.cli", "ingest"]
+
+volumes:
+  pgdata:
